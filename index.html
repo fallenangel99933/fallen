@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FALLEN — Comunidade Oficial</title>
+  <style>
+    :root{
+      --bg:#07070a; --panel:#0f1720; --accent:#7c3aed; --accent2:#06b6d4; --muted:#9aa4b2; --glass: rgba(255,255,255,0.03);
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,Arial;background:linear-gradient(180deg,#05060a,#081018);color:#e6eef8;min-height:100vh;display:flex;flex-direction:column}
+
+    header{display:flex;align-items:center;justify-content:space-between;padding:22px 28px;background:linear-gradient(90deg,var(--accent),var(--accent2));}
+    .brand{font-weight:800;letter-spacing:2px;font-size:20px}
+    nav{display:flex;gap:12px}
+    .nav-btn{background:transparent;border:0;padding:10px 14px;border-radius:10px;color:rgba(255,255,255,0.95);font-weight:700;cursor:pointer}
+    .nav-btn:hover{filter:brightness(1.08)}
+
+    main{display:flex;gap:28px;padding:40px;align-items:flex-start}
+    .left{width:380px}
+    .hero{background:var(--panel);padding:20px;border-radius:14px;border:1px solid var(--glass)}
+    .hero h1{margin:0;font-size:28px}
+    .hero p{color:var(--muted);margin-top:8px}
+    .cta{display:flex;gap:10px;margin-top:16px}
+    .btn{padding:10px 14px;border-radius:10px;text-decoration:none;color:white;font-weight:800;border:0;cursor:pointer}
+    .btn-discord{background:linear-gradient(90deg,#5865F2,#4752C4)}
+    .btn-yt{background:linear-gradient(90deg,#ff0000,#cc0000)}
+
+    /* sliding panel area */
+    .stage{position:relative;flex:1;min-height:420px;background:linear-gradient(180deg,rgba(255,255,255,0.01),transparent);border-radius:14px;padding:18px;border:1px solid var(--glass)}
+    .panel{position:absolute;top:18px;right:18px;width:60%;height:calc(100% - 36px);background:linear-gradient(180deg,#07121c,#0b1622);border-radius:12px;padding:18px;box-shadow:0 10px 40px rgba(2,6,23,0.6);transform:translateX(110%);transition:transform .45s cubic-bezier(.2,.9,.25,1);overflow:auto;border:1px solid rgba(255,255,255,0.03)}
+    .panel.active{transform:translateX(0)}
+    .panel h2{margin-top:0}
+    .panel p{color:var(--muted)}
+
+    /* small indicators */
+    .hint{color:var(--muted);font-size:13px;margin-top:8px}
+
+    footer{margin-top:auto;padding:18px;text-align:center;color:var(--muted);border-top:1px solid rgba(255,255,255,0.02)}
+
+    /* responsive */
+    @media (max-width:880px){main{flex-direction:column}.left{width:100%}.panel{position:relative;width:100%;transform:translateY(28px);height:auto}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">FALLEN</div>
+    <nav>
+      <button class="nav-btn" data-target="about">Sobre →</button>
+      <button class="nav-btn" data-target="discord">Discord →</button>
+      <button class="nav-btn" data-target="youtube">YouTube →</button>
+    </nav>
+  </header>
+
+  <main>
+    <div class="left">
+      <div class="hero">
+        <h1>FALLEN</h1>
+        <p>A comunidade oficial onde rola zoeira, gameplays, clipes e lives. Cola com a gente!</p>
+        <div class="cta">
+          <a class="btn btn-discord" href="https://discord.gg/UvMkG46yXf" target="_blank" rel="noopener">Entrar no Discord</a>
+          <a class="btn btn-yt" href="https://www.youtube.com/@fallenange999" target="_blank" rel="noopener">Ir pro YouTube</a>
+        </div>
+        <div class="hint"></div>
+      </div>
+
+      <div style="margin-top:18px;background:var(--panel);padding:12px;border-radius:12px;border:1px solid var(--glass)">
+        <strong>Preview rápido</strong>
+        <p class="hint"></p>
+      </div>
+    </div>
+
+    <div class="stage" id="stage">
+      <!-- Panels: only one active at a time -->
+      <div class="panel" id="aboutPanel">
+        <h2>Sobre o Fallen</h2>
+        <p>Fallen é um servidor focado em comunidade, memes, gameplay e edição de vídeos. Aqui tem canais pra:</p>
+        <ul>
+          <li>Chat geral e memes</li>
+          <li>Compartilhar clipes e conteúdo do YouTube</li>
+          <li>Marcação de partidas, squads e lives</li>
+          <li>Suporte e regras</li>
+        </ul>
+        <p class="hint">Fecha clicando no botão novamente ou em qualquer outro botão do topo.</p>
+      </div>
+
+      <div class="panel" id="discordPanel">
+        <h2>Entrar no Discord</h2>
+        <p>Link de convite público — quem tiver o link pode entrar. Tem canais com roles, bots, música e mais.</p>
+        <p><strong>Convite:</strong> <a href="https://discord.gg/UvMkG46yXf" target="_blank">https://discord.gg/UvMkG46yXf</a></p>
+        <p class="hint">Dica: configure o invite pra nunca expirar nas configurações do servidor se quiser deixá-lo público.</p>
+      </div>
+
+      <div class="panel" id="youtubePanel">
+        <h2>Canal do YouTube</h2>
+        <p>Canal oficial do Fallen com clipes, highlights e uploads do servidor.</p>
+        <p><strong>Canal:</strong> <a href="https://www.youtube.com/@fallenange999" target="_blank">www.youtube.com/@fallenange999</a></p>
+        <p class="hint">Use cards e descrições dos vídeos pra linkar o Discord — aumenta a comunidade.</p>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    © 2025 Fallen — Feito com vibe. Salve o arquivo como <code>index.html</code> e abre no navegador pra testar.
+  </footer>
+
+  <script>
+    // JS: toggle panels
+    const mapping = {
+      about: document.getElementById('aboutPanel'),
+      discord: document.getElementById('discordPanel'),
+      youtube: document.getElementById('youtubePanel')
+    };
+    const btns = document.querySelectorAll('.nav-btn');
+    let active = null;
+
+    btns.forEach(b=>b.addEventListener('click', ()=>{
+      const target = b.dataset.target;
+      const panel = mapping[target];
+      // toggle: if already active, close
+      if(active === panel){
+        panel.classList.remove('active'); active = null; return;
+      }
+      // close others
+      Object.values(mapping).forEach(p=>p.classList.remove('active'));
+      // open chosen
+      panel.classList.add('active'); active = panel;
+      // on small screens, scroll to panel
+      if(window.innerWidth < 880){ panel.scrollIntoView({behavior:'smooth',block:'center'}); }
+    }));
+
+    // Close panels when clicking outside
+    document.addEventListener('click', (e)=>{
+      if(!e.target.closest('.panel') && !e.target.closest('.nav-btn')){
+        Object.values(mapping).forEach(p=>p.classList.remove('active'));
+        active = null;
+      }
+    });
+  </script>
+</body>
+</html>
